@@ -1,8 +1,9 @@
 ---
-// GoatCounter: cookieless, no consent banner needed.
-// Set this to your site code (the "CODE" in CODE.goatcounter.com).
-const GOATCOUNTER_CODE = 'kutnerism';
-const enabled = GOATCOUNTER_CODE && import.meta.env.PROD;
+// GoatCounter: cookieless, no consent banner needed. Production builds only.
+import { GOATCOUNTER_CODE } from 'astro:env/server';
+
+const code = GOATCOUNTER_CODE?.trim(); // GOATCOUNTER_CODE in .env
+const enabled = import.meta.env.PROD && code;
 ---
 
 {enabled && (
@@ -13,7 +14,7 @@ const enabled = GOATCOUNTER_CODE && import.meta.env.PROD;
     </script>
     <script
       is:inline
-      data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`}
+      data-goatcounter={`https://${code}.goatcounter.com/count`}
       async
       src="https://gc.zgo.at/count.js"
     ></script>
