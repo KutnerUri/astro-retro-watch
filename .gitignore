@@ -8,3 +8,5 @@ __pycache__/
 research/reference/
 .env.local
 .env.*.local
+
+.history/

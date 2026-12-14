@@ -9,7 +9,7 @@
     "dev": "bun --bun astro dev",
     "build": "bun --bun astro build && bun scripts/gen-og.ts && bun scripts/gen-icons.ts",
     "preview": "bun --bun astro preview",
-    "check": "astro check"
+    "check": "bun --bun astro check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
